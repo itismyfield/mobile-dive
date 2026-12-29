@@ -1,3 +1,4 @@
+// Modified by itismyfield from PallavAg/mobile-dive.
 import Compression
 import CryptoKit
 import Foundation

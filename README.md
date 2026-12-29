@@ -1,3 +1,10 @@
+> Modified by itismyfield from PallavAg/mobile-dive.
+# Mobile Dive · Independent fork
+
+Based on [PallavAg/mobile-dive](https://github.com/PallavAg/mobile-dive) 1.0 (45), upstream commit `bef38f1`. The website, beta links and distribution instructions below belong to upstream. This fork is source-only.
+
+Run `git config --local core.hooksPath .githooks` in a standalone clone to enable change notices. Use a full-history clone. Retain LICENSE and NOTICE. Review renamed files and formats without inline comments manually.
+
 <p align="center"><img src="Website/public/cloud.png" alt="" width="86"></p>
 <h1 align="center">Mobile Dive</h1>
 <p align="center">Talk to Skydive and watch it tap, swipe, type and switch apps on your iPhone.</p>

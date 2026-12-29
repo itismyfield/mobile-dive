@@ -1,3 +1,4 @@
+> Modified by itismyfield from PallavAg/mobile-dive.
 # A session on one phone
 
 The owner pairs locally on Wi-Fi. The pairing is stored in the Keychain. The app and its embedded extension share a provider identifier, not a shared credentials store. The extension handles a bounded local route to developer services on this phone. A user can remove the local pairing and VPN through the tap-test menu. Revoke system trust separately under Developer Mode.

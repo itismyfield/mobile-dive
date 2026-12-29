@@ -1,3 +1,4 @@
+> Modified by itismyfield from PallavAg/mobile-dive.
 # Development
 
 Use Xcode 27.3 with its iOS SDK, XcodeGen, Rust 1.95.0, Python 3 and a signing team supporting Network Extensions for the app and the route. For a first build on macOS from the repository root, run

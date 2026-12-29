@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+import subprocess as sp
+from pathlib import Path
+
+base = "bef38f141ced1b81f2e3dc215d571140e64e5d50"
+notice = "Modified by itismyfield from PallavAg/mobile-dive."
+prefix = {**dict.fromkeys(".swift .m .mm .h .rs .js .ts .tsx .cpp .c".split(), "//"),
+          **dict.fromkeys(".sh .py .yml .yaml .toml".split(), "#"), ".md": ">"}
+
+def git(*args):
+    return sp.check_output(["git", *args])
+
+originals = set(git("ls-tree", "-rz", "--name-only", base).split(b"\0"))
+staged = git("diff", "--cached", "--name-only", "--diff-filter=AMR", "-z").split(b"\0")
+for raw in filter(None, staged):
+    if raw not in originals:
+        continue
+    path = Path(raw.decode())
+    data = git("show", ":" + str(path))
+    if notice.encode() in data[:1024] or data == git("show", base + ":" + str(path)):
+        continue
+    marker = prefix.get(path.suffix, "#" if path.name == "Makefile" else None)
+    if not marker or path.is_symlink() or path.read_bytes() != data:
+        raise SystemExit(f"{path}: add a change notice manually or stage the entire supported file")
+    pos = data.index(b"\n") + 1 if data.startswith(b"#!") else 0
+    line = f"{marker} {notice}\n".encode()
+    path.write_bytes(data[:pos] + line + data[pos:])
+    git("add", "--", str(path))

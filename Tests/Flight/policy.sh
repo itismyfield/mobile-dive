@@ -1,4 +1,5 @@
 #!/bin/bash
+# Modified by itismyfield from PallavAg/mobile-dive.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 work=$(mktemp -d "${TMPDIR:-/tmp}/flight-policy.XXXXXX")
